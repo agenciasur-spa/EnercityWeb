@@ -50,6 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     const arrayBuffer = await file.arrayBuffer();
     const webpBuffer = await sharp(Buffer.from(arrayBuffer))
       .rotate()
+      .resize({ width: 1920, withoutEnlargement: true })
       .webp({ quality: WEBP_QUALITY })
       .toBuffer();
 
