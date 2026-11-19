@@ -11,7 +11,6 @@ import { ContactCta } from '../components/organisms/contact-cta';
 import { TestimonialsCarousel } from '../components/organisms/testimonials-carousel';
 import { Footer } from '../components/organisms/footer';
 import FAQModal from '../components/organisms/faq-modal.astro';
-import { supabase } from '../lib/supabase';
 import type { NavLink } from '../types/content';
 import {
   getStats,
@@ -26,15 +25,12 @@ import {
   getProjectsSectionHeader,
   getFAQ,
   getTestimonials,
+  getComunas,
 } from '../lib/content';
 
-const { data: comunasData, error: comunasError } = await supabase
-  .from('comunas')
-  .select('id, nombre, activa, region, radiacion_ghi, tarifa_est' )
-  .eq('activa', true)
-  .order('nombre', { ascending: true });
+const comunasData = await getComunas();
 
-const comunas = (comunasData || []).map((c: any) => ({
+const comunas = comunasData.map((c) => ({
   id: c.id,
   nombre: c.nombre,
   activa: c.activa,
@@ -43,7 +39,7 @@ const comunas = (comunasData || []).map((c: any) => ({
   tarifa_est: c.tarifa_est || '',
 }));
 
-const hasErrors = !!comunasError;
+const hasErrors = false;
 
 // Fetch ALL dynamic content from CMS (with hardcoded fallbacks)
 const [

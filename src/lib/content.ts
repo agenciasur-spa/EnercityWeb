@@ -1114,7 +1114,7 @@ export async function getPublishedPosts(
       const categoryJoin = categorySlug ? 'blog_categories!inner' : 'blog_categories';
       let q = supabase
         .from('blog_posts')
-        .select(`*, category:${categoryJoin}(*)`, { count: 'exact' })
+        .select(`id, slug, title, excerpt, cover_image_url, author_name, published_at, status, category_id, category:${categoryJoin}(id, name, slug)`, { count: 'exact' })
         .eq('status', 'published')
         .order('published_at', { ascending: false });
 
@@ -1170,7 +1170,7 @@ export async function getRelatedPosts(
     async () => {
       const { data, error } = await supabase
         .from('blog_posts')
-        .select('*, category:blog_categories(*)')
+        .select('id, slug, title, excerpt, cover_image_url, author_name, published_at, status, category_id, category:blog_categories(id, name, slug)')
         .eq('status', 'published')
         .eq('category_id', categoryId)
         .neq('id', postId)
@@ -1179,6 +1179,32 @@ export async function getRelatedPosts(
 
       if (error || !data) throw error || new Error('No related posts data');
       return data as unknown as BlogPostWithCategory[];
+    },
+    []
+  );
+}
+
+export interface Comuna {
+  id: number;
+  nombre: string;
+  activa: boolean;
+  region: string;
+  radiacion_ghi: number | string;
+  tarifa_est: number | string;
+}
+
+export async function getComunas(): Promise<Comuna[]> {
+  return getCached<Comuna[]>(
+    'comunas:activas',
+    async () => {
+      const { data, error } = await supabase
+        .from('comunas')
+        .select('id, nombre, activa, region, radiacion_ghi, tarifa_est')
+        .eq('activa', true)
+        .order('nombre', { ascending: true });
+
+      if (error || !data) throw error || new Error('No comunas data');
+      return data as Comuna[];
     },
     []
   );
