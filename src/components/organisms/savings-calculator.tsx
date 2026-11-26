@@ -277,6 +277,9 @@ export function SavingsCalculator({ comunas }: SavingsCalculatorProps) {
     try {
       const { downloadPDF } = await import('@/lib/downloadPDF');
       await downloadPDF(data);
+      if (typeof window !== 'undefined' && typeof window.oaiq === 'function') {
+        window.oaiq('measure', 'order_created', { type: 'contents' });
+      }
     } catch (err) {
       console.error('[PDF] Manual download failed:', err);
     } finally {
@@ -417,6 +420,9 @@ export function SavingsCalculator({ comunas }: SavingsCalculatorProps) {
           // after the async fetch() gap. The Step 5 button is the reliable fallback.
           const { downloadPDF } = await import('@/lib/downloadPDF');
           await downloadPDF(pdfData);
+          if (typeof window !== 'undefined' && typeof window.oaiq === 'function') {
+            window.oaiq('measure', 'order_created', { type: 'contents' });
+          }
         } else {
           console.warn('[PDF] Skipped — missing data for PDF build');
         }
