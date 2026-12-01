@@ -120,13 +120,13 @@ export function Footer({ links = [], content }: FooterProps) {
               {content.phone && (
                 <li className="flex items-start gap-4 text-white/60">
                   <Phone className="w-5 h-5 shrink-0 mt-0.5 text-[#4AAF4D]" />
-                  <span>{content.phone}</span>
+                  <a href={`tel:${content.phone.replace(/\s/g, '')}`} className="hover:text-white transition-colors">{content.phone}</a>
                 </li>
               )}
               {content.email && (
                 <li className="flex items-start gap-4 text-white/60">
                   <Mail className="w-5 h-5 shrink-0 mt-0.5 text-[#4AAF4D]" />
-                  <span>{content.email}</span>
+                  <a href={`mailto:${content.email}`} className="hover:text-white transition-colors">{content.email}</a>
                 </li>
               )}
             </ul>
