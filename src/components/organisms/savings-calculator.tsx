@@ -404,6 +404,10 @@ export function SavingsCalculator({ comunas }: SavingsCalculatorProps) {
 
       const responseData = await apiResponse.json();
 
+      if (typeof window !== 'undefined' && typeof window.oaiq === 'function') {
+        window.oaiq('measure', 'order_created', { type: 'contents' });
+      }
+
       // Pass quote number from lead API into the result for PDF
       const resultForPdf =
         responseData.numeroCotizacion && result
